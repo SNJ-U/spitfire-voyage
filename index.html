@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>スピットファイア輸入の航路アニメーション｜SNJ_U</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1;--link:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e8e8;--mut:#a8a8a8;--acc:#7fb873;--line:#3a3a3a;--bg:#161616;--soft:#1e2a1c;--link:#7ab8e8}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+main{max-width:1100px;margin:0 auto;padding:1.6rem 1rem 3.5rem}
+h1{font-size:1.55rem;line-height:1.45;border-bottom:3px solid var(--acc);padding-bottom:.55rem;margin:.3rem 0 .8rem}
+h2{font-size:1.2rem;margin-top:2.2rem;border-left:5px solid var(--acc);padding-left:.6rem}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.meta{font-size:.88rem;color:var(--mut)}
+#map{height:min(68vh,640px);min-height:380px;border:1px solid var(--line);border-radius:10px;z-index:0}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:.8rem 0}
+.controls button{font:inherit;padding:.35rem 1rem;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;font-weight:700}
+.controls select{font:inherit;padding:.3rem .5rem;border-radius:6px}
+#seek{flex:1 1 220px;accent-color:var(--acc)}
+#clock{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#status{flex-basis:100%;font-size:.95rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem;color:var(--mut);margin:.4rem 0}
+.sw{display:inline-block;width:1.6rem;height:.28rem;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+.ship-icon{font-size:24px;line-height:1;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.ship2-icon{font-size:20px;line-height:1;text-align:center;opacity:.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.container-icon{font-size:22px;line-height:1;text-align:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.pin{width:14px;height:14px;border-radius:50%;background:#c0392b;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pin.blog{background:var(--acc)}
+.leaflet-popup-content{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.65;font-size:.92rem}
+.leaflet-popup-content h3{margin:.1rem 0 .3rem;font-size:1rem}
+.leaflet-popup-content .pdate{color:#666;font-size:.85em}
+.leaflet-popup-content ul{margin:.5rem 0 0;padding-left:1.1rem}
+ol.places{padding-left:1.4rem}
+ol.places li{margin:.45rem 0}
+ol.places button{font:inherit;background:none;border:none;color:var(--link);cursor:pointer;padding:0;text-align:left}
+ol.places button:hover{text-decoration:underline}
+.note{background:var(--soft);border-left:4px solid var(--acc);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-size:.93em}
+footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+</style>
+</head>
+<body>
+<main>
+<h1>スピットファイア輸入の航路アニメーション</h1>
+<p class="meta">SNJ_U｜2025年4月9日〜7月12日｜デュッセルドルフ → ロッテルダム → アルヘシラス → タンジェ・メド → 喜望峰 → シンガポール → 釜山 → 横浜</p>
+<p>ドイツで買った1968年式トライアンフ・スピットファイアMk3が、コンテナに入って日本へやって来るまでの航路です。デュッセルドルフからライン川・ワール川をフィーダー船で下り、ロッテルダムで超大型コンテナ船HMM RAONに積載。喜望峰を回ってシンガポールを経由し、釜山でSEASPAN BEACONに積み替えられて、横浜・南本牧に到着しました。</p>
+<p>地図上のマーカーをクリック（タップ）すると、その地点のサマリーと、関連するみんカラブログ記事へのリンクが出ます。</p>
+
+<h2>背景 ― そもそも何でスピットファイアなのか</h2>
+<ul>
+  <li><strong>2024年11月10日</strong>、第27回幸手クラシックカーフェスティバルで、スピットファイア2台を間近で見たのが初めてでした。真横から見たラインにやられて、「見ていると欲しくなります」と書いています。（<a href="https://minkara.carview.co.jp/userid/3409363/blog/48079022/" target="_blank" rel="noopener">ロールス、インフレーションを起こす</a>）</li>
+  <li><strong>2024年11月30日</strong>、車検と修理で1ヶ月預けていたF355を戸田まで引き取りに行った帰りに、ニュージーランドから旧車を仕入れるお店に寄って、売り物のスピットファイアMk2をじっくり見せてもらいました。エンジンも掛けてもらって、ますます「これいいな」となったようです。（<a href="https://minkara.carview.co.jp/userid/3409363/blog/48115438/" target="_blank" rel="noopener">ようやく帰ってきました</a>）</li>
+  <li>それから3ヶ月あまり探して、<strong>2025年3月</strong>にドイツで見つけた1968年式Mk3を買うことにしました。3月15日に「とりあえず押さえられたっぽい」、3月26日に「これ買いました」と表明しています。（<a href="https://minkara.carview.co.jp/userid/3409363/blog/48313714/" target="_blank" rel="noopener">とりあえず押さえられたっぽい</a>／<a href="https://minkara.carview.co.jp/userid/3409363/blog/48334259/" target="_blank" rel="noopener">これ買いました</a>）</li>
+</ul>
+<p>というわけで、幸手で見てから半年も経たないうちに、ドイツから船で運ぶ話になったのでした。</p>
+
+<div class="controls">
+  <button id="play" type="button">▶ 再生</button>
+  <input id="seek" type="range" min="0" max="10000" value="0" aria-label="シークバー">
+  <span id="clock">2025/04/09</span>
+  <label>速度 <select id="speed">
+    <option value="0.5">0.5倍</option>
+    <option value="1" selected>1倍</option>
+    <option value="2">2倍</option>
+    <option value="4">4倍</option>
+    <option value="8">8倍</option>
+  </select></label>
+  <span id="status"></span>
+</div>
+<div class="legend">
+  <span><span class="sw" style="background:#3d6b35"></span>コンテナ（スピットファイア）の航路</span>
+  <span><span class="sw" style="background:#7a7a7a"></span>SEASPAN BEACONの釜山への回航（積載前）</span>
+  <span>🚢 HMM RAON／📦 コンテナ（川下り・釜山待機）／⛴️ SEASPAN BEACON</span>
+  <span>● 緑マーカー＝関連ブログあり／赤マーカー＝ブログなし</span>
+</div>
+<div id="map"></div>
+
+<h2>地点一覧</h2>
+<ol class="places" id="places"></ol>
+
+<h2>到着後の記録</h2>
+<ul>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48545882/" target="_blank" rel="noopener">全然ワンストップじゃない「自動車保有関係手続のワンストップサービス」</a>（2025-07-16）</li>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48547288/" target="_blank" rel="noopener">ご対面</a>（2025-07-17）</li>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48569245/" target="_blank" rel="noopener">予備検査通過!</a>（2025-07-28）</li>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48582103/" target="_blank" rel="noopener">車庫証明ゲットし登録準備が整う</a>（2025-08-04）</li>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48588272/" target="_blank" rel="noopener">本日納車!!!</a>（2025-08-08）</li>
+  <li><a href="https://minkara.carview.co.jp/userid/3409363/blog/48339294/" target="_blank" rel="noopener">スピティライフ助走開始</a>（2025-03-29、納車前の準備）</li>
+</ul>
+
+<h2>座標について</h2>
+<p class="note">座標がMarineTrafficのスクリーンショットに明記されていた区間（インド洋横断部、錨留・停滞地点、釜山〜横浜の一部など）はその値をそのまま使っています。それ以外の区間は、主要港・海域の概略座標で補って直線で結んでいます。実際の航跡とは多少ずれます。日時は日本時間（JST）表示で、元データがUTCのものは換算しています。詳細な航路表は<a href="voyage-table.html">別文書「スピットファイア輸入時の航路記録」</a>にあります。</p>
+
+<footer>SNJ_Uのスピットファイア輸入記録。地図: © OpenStreetMap contributors</footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const DATA = {"route": [["2025-04-09T12:00", 51.2277, 6.7735, "デュッセルドルフでコンテナ詰め"], ["2025-04-09T18:00", 51.4344, 6.7623, "ライン川下り（デュースブルク付近）"], ["2025-04-10T02:00", 51.8426, 5.8638, "ワール川（ナイメーヘン付近）"], ["2025-04-10T09:41", 51.9496, 4.0533, "ロッテルダム・マースフラクテ到着"], ["2025-04-20T17:47", 51.9496, 4.0533, "HMM RAONに積載"], ["2025-04-22T07:41", 51.9496, 4.0533, "ロッテルダム出港"], ["2025-04-23T12:00", 50.0, 0.5, "英仏海峡"], ["2025-04-24T18:26", 45.8, -4.8, "ビスケー湾・フランス沖"], ["2025-04-25T19:17", 41.2, -9.6, "ポルト沖"], ["2025-04-26T18:00", 37.0, -9.0, "ポルトガル南方沖"], ["2025-04-27T23:09", 36.1408, -5.4426, "アルヘシラス到着"], ["2025-04-30T01:48", 36.1408, -5.4426, "アルヘシラス出港"], ["2025-04-30T15:50", 35.962, -4.807, "ジブラルタル東方・沖合待機開始"], ["2025-05-01T12:00", 35.65, -4.5, "アルボラン海で待機"], ["2025-05-03T12:00", 35.75, -4.2, "アルボラン海で待機"], ["2025-05-05T12:00", 35.6, -3.9, "アルホセイマ北方で待機"], ["2025-05-07T22:33", 35.65, -3.85, "アルボラン海・南北ループ航跡"], ["2025-05-08T18:00", 35.85, -4.6, "タンジェ・メドへ西進"], ["2025-05-09T11:00", 35.888, -5.5, "タンジェ・メド到着"], ["2025-05-11T11:56", 35.888, -5.5, "タンジェ・メドII出港"], ["2025-05-11T21:39", 35.95, -6.2, "ジブラルタル海峡西進"], ["2025-05-13T11:50", 30.0215, -12.7349, "西サハラ沖"], ["2025-05-15T12:00", 23.0, -17.0, "モーリタニア沖"], ["2025-05-17T12:00", 14.7, -17.8, "ダカール沖"], ["2025-05-20T17:13", 4.5, -7.0, "ギニア湾南方"], ["2025-05-23T17:22", -22.5, 12.5, "ナミビア沖"], ["2025-05-24T18:33", -33.586, 15.48, "ケープタウン沖"], ["2025-05-25T11:42", -34.9, 20.5, "アガラス岬東方"], ["2025-05-26T18:26", -33.493, 30.271, "南アフリカ東岸沖"], ["2025-05-27T07:10", -32.334, 34.311, "ダーバン北東沖"], ["2025-05-27T19:06", -31.391, 37.355, "モザンビーク海峡"], ["2025-05-28T05:45", -30.767, 39.18, "モザンビーク海峡"], ["2025-05-28T18:05", -30.034, 41.305, "マダガスカル南西沖"], ["2025-05-29T05:42", -29.301, 43.202, "マダガスカル南方沖"], ["2025-05-30T17:54", -26.765, 49.268, "マダガスカル南東沖"], ["2025-05-31T05:30", -25.946, 51.017, "レユニオン南西沖"], ["2025-05-31T16:43", -25.037, 52.934, "レユニオン／モーリシャス南西沖"], ["2025-06-01T04:57", -24.013, 55.014, "モーリシャス南西沖"], ["2025-06-01T15:50", -22.976, 56.983, "モーリシャス北方沖"], ["2025-06-02T04:43", -21.745, 59.229, "ロドリゲス島南西沖"], ["2025-06-02T16:28", -20.621, 61.254, "ロドリゲス島北方沖"], ["2025-06-03T04:47", -19.499, 63.154, "ポート・マチュリン北東沖"], ["2025-06-03T15:40", -18.594, 64.679, "インド洋"], ["2025-06-04T03:50", -17.591, 66.358, "チャゴス諸島南西沖"], ["2025-06-04T13:24", -16.83, 67.628, "チャゴス諸島南方沖"], ["2025-06-05T03:59", -15.633, 69.525, "BIOT南方沖"], ["2025-06-05T15:15", -14.667, 71.031, "BIOT南方沖"], ["2025-06-06T02:20", -13.671, 72.573, "BIOT東方沖"], ["2025-06-07T02:32", -11.412, 75.972, "インド洋"], ["2025-06-08T02:52", -8.589, 79.583, "スリランカ南方沖"], ["2025-06-09T02:19", -5.407, 82.824, "スリランカ南東沖"], ["2025-06-09T15:48", -6.884, 81.298, "スリランカ南東沖"], ["2025-06-10T15:09", -3.735, 84.543, "インド洋"], ["2025-06-10T21:25", 0.06, 88.428, "赤道付近・インド洋"], ["2025-06-11T00:03", 0.391, 88.756, "インド洋"], ["2025-06-11T02:40", 0.718, 89.105, "インド洋"], ["2025-06-11T05:55", 1.17, 89.687, "インド洋"], ["2025-06-11T11:05", 1.865, 90.281, "インド洋"], ["2025-06-11T13:34", 2.169, 90.978, "インド洋"], ["2025-06-11T17:21", 2.619, 91.06, "インド洋"], ["2025-06-12T03:03", 3.897, 92.344, "ニコバル諸島西方沖"], ["2025-06-12T14:33", 5.033, 93.848, "スマトラ島北西沖"], ["2025-06-13T02:04", 6.53, 95.326, "アチェ北方沖"], ["2025-06-13T13:33", 6.076, 96.663, "マラッカ海峡入口で停止"], ["2025-06-13T20:08", 6.161, 96.558, "再出航"], ["2025-06-14T12:00", 4.2, 99.5, "マラッカ海峡"], ["2025-06-15T00:00", 2.2, 102.2, "マラッカ海峡"], ["2025-06-15T16:35", 1.278, 103.755, "シンガポール到着"], ["2025-06-17T11:21", 1.278, 103.755, "シンガポール出港"], ["2025-06-17T12:09", 1.22, 103.86, "シンガポール錨地"], ["2025-06-18T12:00", 2.5, 105.5, "南シナ海へ"], ["2025-06-21T09:50", 12.0, 111.5, "ベトナム東方・南シナ海"], ["2025-06-23T15:46", 21.5, 118.5, "台湾南方"], ["2025-06-24T07:35", 24.3, 122.3, "与那国島西方"], ["2025-06-25T12:00", 29.0, 125.5, "東シナ海"], ["2025-06-26T12:23", 32.238, 127.501, "済州島南東沖で停滞"], ["2025-06-27T12:00", 32.6, 127.8, "済州島南東沖で停滞"], ["2025-06-28T09:53", 34.6, 128.7, "釜山南方沖"], ["2025-06-28T12:24", 35.077, 128.794, "釜山新港到着"], ["2025-06-29T22:04", 35.077, 128.794, "コンテナ荷卸し"], ["2025-06-30T12:00", 35.077, 128.825, "トラックでPNITへ・待機"], ["2025-07-09T23:16", 35.077, 128.825, "SEASPAN BEACONに積載"], ["2025-07-10T03:47", 35.077, 128.825, "釜山出港"], ["2025-07-10T06:30", 34.389, 128.827, "釜山南方・南下"], ["2025-07-10T08:02", 34.034, 128.67, "対馬西方沖"], ["2025-07-10T22:01", 30.907, 130.629, "九州南方"], ["2025-07-11T08:04", 31.893, 133.043, "四国南方沖"], ["2025-07-11T13:28", 32.925, 135.384, "四国南方・東進"], ["2025-07-11T20:23", 33.3, 136.8, "紀伊水道南方"], ["2025-07-12T03:00", 34.5, 138.9, "伊豆沖"], ["2025-07-12T06:27", 35.339, 139.714, "東京湾接近"], ["2025-07-12T09:30", 35.32, 139.685, "横浜・南本牧到着"]], "seaspan": [["2025-06-29T16:47", 29.722, 122.493, "寧波沖錨留"], ["2025-06-30T21:00", 29.722, 122.493, "寧波沖錨留"], ["2025-07-01T12:00", 30.3, 122.3, "上海へ"], ["2025-07-02T01:39", 30.63, 122.07, "上海・洋山到着"], ["2025-07-03T01:22", 30.63, 122.07, "上海出港"], ["2025-07-04T12:00", 33.5, 122.0, "黄海北上"], ["2025-07-04T23:43", 35.954, 120.559, "青島沖で停滞"], ["2025-07-05T06:00", 36.003, 120.222, "青島・前湾到着"], ["2025-07-06T12:00", 36.003, 120.222, "青島停泊"], ["2025-07-07T08:49", 34.524, 124.518, "黄海・南東進"], ["2025-07-07T17:17", 34.035, 126.393, "済州島北方・東進"], ["2025-07-08T05:02", 34.629, 128.943, "釜山南方で低速停滞"], ["2025-07-08T11:48", 35.074, 128.815, "PNIT接近"], ["2025-07-08T12:31", 35.077, 128.825, "釜山PNIT着岸"]], "markers": [{"lat": 51.2277, "lng": 6.7735, "name": "デュッセルドルフ（ドイツ）", "date": "2025年4月9日", "summary": "スピットファイアがコンテナに入れられた。その日のうちにフィーダー船（小型コンテナ船）に載せられ、ライン川・ワール川を下ってロッテルダムへ向かった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48334259/", "title": "これ買いました", "date": "2025-03-26"}, {"url": "https://minkara.carview.co.jp/userid/3409363/blog/48517027/", "title": "釜山で待ってます", "date": "2025-06-30"}]}, {"lat": 51.9496, "lng": 4.0533, "name": "ロッテルダム・マースフラクテ（オランダ）", "date": "2025年4月10日 9:41着／4月20日 17:47積載／4月22日出港", "summary": "川下りしてきたコンテナは、ここで10日ほど待ってから超大型コンテナ船HMM RAONに積み込まれた。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48389295/", "title": "フランス沖航行中", "date": "2025-04-24"}, {"url": "https://minkara.carview.co.jp/userid/3409363/blog/48517027/", "title": "釜山で待ってます", "date": "2025-06-30"}]}, {"lat": 45.8, "lng": -4.8, "name": "ビスケー湾・フランス沖", "date": "2025年4月24日", "summary": "ロッテルダムを出てスペインへ向かう途中。MarineTrafficで追跡を始めた頃で、横浜到着は当初6月10日と表示されていた。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48389295/", "title": "フランス沖航行中", "date": "2025-04-24"}]}, {"lat": 36.1408, "lng": -5.4426, "name": "アルヘシラス（スペイン）", "date": "2025年4月27日 23:09着／4月30日 1:48発", "summary": "ジブラルタル海峡の北側の港に丸2日停泊。次の寄港地は海峡対岸のタンジェ・メドだった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48403954/", "title": "モロッコの中にスペイン発見", "date": "2025-05-01"}]}, {"lat": 35.65, "lng": -4.2, "name": "アルボラン海・沖合待機", "date": "2025年4月30日〜5月8日", "summary": "対岸のタンジェ・メドへ行くだけなのに、到着予定は5月9日。船はジブラルタル海峡東方のアルボラン海で、他の船の邪魔にならない場所で1週間以上待機した。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48403954/", "title": "モロッコの中にスペイン発見", "date": "2025-05-01"}]}, {"lat": 35.888, "lng": -5.5, "name": "タンジェ・メド（モロッコ）", "date": "2025年5月9日着／5月11日 11:56発", "summary": "アフリカ最大級の港。ここを出た後はシンガポールまで寄港なし。スエズではなく喜望峰回りで進んだ。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48403954/", "title": "モロッコの中にスペイン発見", "date": "2025-05-01"}, {"url": "https://minkara.carview.co.jp/userid/3409363/blog/48428696/", "title": "帰属が決まっていない西サハラ", "date": "2025-05-13"}]}, {"lat": 30.0215, "lng": -12.7349, "name": "西サハラ沖", "date": "2025年5月13日", "summary": "帰属が決まっていない西サハラとカナリア諸島の間を南下中。地図を眺めるきっかけになった海域。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48428696/", "title": "帰属が決まっていない西サハラ", "date": "2025-05-13"}]}, {"lat": -33.586, "lng": 15.48, "name": "喜望峰沖（南アフリカ）", "date": "2025年5月24日", "summary": "西アフリカ沿岸を南下して南アフリカ沖へ。喜望峰はアフリカ最南端ではなく「最南西端」。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48448737/", "title": "喜望峰は最南西、そして脂臀と言うのか", "date": "2025-05-24"}]}, {"lat": -29.301, "lng": 43.202, "name": "マダガスカル南方沖", "date": "2025年5月29日", "summary": "喜望峰を回ってインド洋を斜めに横断中。5月29日にマダガスカルの南沖を通過した。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48466849/", "title": "マダガスカルからロドリゲス島その先へ", "date": "2025-06-03"}]}, {"lat": -19.499, "lng": 63.154, "name": "ロドリゲス島北東沖", "date": "2025年6月3日", "summary": "レユニオン、モーリシャスを過ぎ、ロドリゲス島のすぐ近くを通った。喜望峰とマラッカ海峡入口の中間あたり。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48466849/", "title": "マダガスカルからロドリゲス島その先へ", "date": "2025-06-03"}]}, {"lat": -15.633, "lng": 69.525, "name": "チャゴス諸島（BIOT）南方沖", "date": "2025年6月5日", "summary": "インド洋のど真ん中、イギリス領インド洋地域（チャゴス諸島）の近海を通過。住民が追放された島々の歴史を調べるきっかけになった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48471493/", "title": "夢の島を追われ半世紀余り", "date": "2025-06-06"}]}, {"lat": 3.897, "lng": 92.344, "name": "ニコバル諸島西方沖", "date": "2025年6月12日", "summary": "スマトラ島とニコバル諸島の間を通過中。北方のアンダマン諸島には、外界と断絶したセンチネル族の北センチネル島がある。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48482484/", "title": "アンダマン・ニコバル諸島と言えばセンチネル族", "date": "2025-06-12"}]}, {"lat": 6.076, "lng": 96.663, "name": "マラッカ海峡入口・アチェ北方沖", "date": "2025年6月13日", "summary": "海峡入口付近で速度が極端に落ちて待機。スクリーンショットから座標を拾って船の軌跡アニメを作ったのはこの頃。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48483516/", "title": "船の軌跡のアニメを作る", "date": "2025-06-13"}]}, {"lat": 1.22, "lng": 103.86, "name": "シンガポール錨地", "date": "2025年6月15日 16:35着／6月17日錨地へ", "summary": "シンガポールに寄港した後、出港してすぐ「SINGAPORE ANCH」＝錨泊地で待機してから釜山へ向かった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48493118/", "title": "シンガポール寄港から釜山に向けてGo!", "date": "2025-06-18"}]}, {"lat": 24.3, "lng": 122.3, "name": "台湾東方・与那国島西方", "date": "2025年6月24日", "summary": "台湾海峡ではなく台湾の東側を通り、与那国島から45kmほどのところを通過した。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48506885/", "title": "台湾通過", "date": "2025-06-24"}]}, {"lat": 32.238, "lng": 127.501, "name": "済州島南東沖・停滞", "date": "2025年6月26日〜27日", "summary": "釜山到着前に済州島南東沖で速度が1kn前後まで落ち、沖合で停滞した。座標はMarineTrafficの記録による。", "blogs": []}, {"lat": 35.077, "lng": 128.794, "name": "釜山新港・積み替え（韓国）", "date": "2025年6月28日入港／6月29日 22:04荷卸し", "summary": "HMM RAONからコンテナが降ろされ、トラックでPNITへ。スピットファイアは釜山で2週間弱、次の船SEASPAN BEACONを待った。デュッセルドルフからの川下りの詳細が分かったのもこの頃。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48517027/", "title": "釜山で待ってます", "date": "2025-06-30"}]}, {"lat": 29.722, "lng": 122.493, "name": "寧波沖錨留（SEASPAN BEACON）", "date": "2025年6月29日〜30日", "summary": "2隻目SEASPAN BEACONは、釜山で荷卸しが進む間に寧波沖で錨留していた。追跡はここから始まった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48520109/", "title": "上海沖だけど上海港だった話", "date": "2025-07-02"}]}, {"lat": 30.63, "lng": 122.07, "name": "上海・洋山港（中国）", "date": "2025年7月2日着", "summary": "上海沖の島にあるコンテナターミナル。陸から27.7km離れた島まで、総長32.5kmの東海大橋が架かっている。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48520109/", "title": "上海沖だけど上海港だった話", "date": "2025-07-02"}]}, {"lat": 36.003, "lng": 120.222, "name": "青島・前湾港（中国）", "date": "2025年7月5日着", "summary": "上海の次は釜山かと思ったら、青島へ向かっていた。青島の後は釜山7月8日、横浜7月13日到着予定に。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48523025/", "title": "あれ？青島(チンタオ)に向かってる？", "date": "2025-07-04"}]}, {"lat": 35.077, "lng": 128.825, "name": "釜山PNIT・積載", "date": "2025年7月8日着岸／7月9日 23:16積載／7月10日 3:47出港", "summary": "SEASPAN BEACONが釜山に到着し、コンテナが積み込まれて横浜へ出港した。積み替えが必要だった理由は、HMM RAONが大きすぎて日本の港に入れないため。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48537029/", "title": "そうか、関門海峡は通れないんだ", "date": "2025-07-11"}, {"url": "https://minkara.carview.co.jp/userid/3409363/blog/48517027/", "title": "釜山で待ってます", "date": "2025-06-30"}]}, {"lat": 30.907, "lng": 130.629, "name": "九州南方", "date": "2025年7月10日", "summary": "関門海峡は水深が足りず通れないため、対馬・五島の西を通って九州の南側を回るルートになった。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48537029/", "title": "そうか、関門海峡は通れないんだ", "date": "2025-07-11"}]}, {"lat": 35.32, "lng": 139.685, "name": "横浜・南本牧ふ頭", "date": "2025年7月12日到着", "summary": "長い船旅の終着点。7月17日に保税ヤードで初めて実車とご対面し、その後予備検査・登録を経て8月8日に納車された。", "blogs": [{"url": "https://minkara.carview.co.jp/userid/3409363/blog/48547288/", "title": "ご対面", "date": "2025-07-17"}, {"url": "https://minkara.carview.co.jp/userid/3409363/blog/48537029/", "title": "そうか、関門海峡は通れないんだ", "date": "2025-07-11"}]}]};
+const route = DATA.route.map(r=>({t:new Date(r[0]+"+09:00").getTime(),lat:r[1],lng:r[2],label:r[3]}));
+const seaspan = DATA.seaspan.map(r=>({t:new Date(r[0]+"+09:00").getTime(),lat:r[1],lng:r[2],label:r[3]}));
+const t0 = route[0].t, t1 = route[route.length-1].t;
+const map = L.map('map',{worldCopyJump:true}).setView([18,55],2);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
+L.polyline(route.map(p=>[p.lat,p.lng]),{color:'#3d6b35',weight:3,opacity:.85}).addTo(map);
+L.polyline(seaspan.map(p=>[p.lat,p.lng]),{color:'#7a7a7a',weight:2.5,opacity:.8,dashArray:'6 6'}).addTo(map);
+const shipIcon = L.divIcon({className:'',html:'<div class="ship-icon">🚢</div>',iconSize:[28,28],iconAnchor:[14,14]});
+const ship2Icon = L.divIcon({className:'',html:'<div class="ship2-icon">⛴️</div>',iconSize:[24,24],iconAnchor:[12,12]});
+const containerIcon = L.divIcon({className:'',html:'<div class="container-icon">📦</div>',iconSize:[24,24],iconAnchor:[12,12]});
+const ship = L.marker([route[0].lat,route[0].lng],{icon:shipIcon,zIndexOffset:1000}).addTo(map);
+const ship2 = L.marker([seaspan[0].lat,seaspan[0].lng],{icon:ship2Icon,zIndexOffset:900,opacity:0}).addTo(map);
+const container = L.marker([35.077,128.825],{icon:containerIcon,zIndexOffset:950,opacity:0}).addTo(map);
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const markerObjs=[];
+const placesEl=document.getElementById('places');
+DATA.markers.forEach((m,i)=>{
+  const icon=L.divIcon({className:'',html:'<div class="pin'+(m.blogs.length?' blog':'')+'"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  let html='<h3>'+esc(m.name)+'</h3><div class="pdate">'+esc(m.date)+'</div><p>'+esc(m.summary)+'</p>';
+  if(m.blogs.length){
+    html+='<div>関連ブログ:</div><ul>'+m.blogs.map(b=>'<li><a href="'+b.url+'" target="_blank" rel="noopener">'+esc(b.title)+'</a>（'+b.date+'）</li>').join('')+'</ul>';
+  }
+  const mk=L.marker([m.lat,m.lng],{icon}).addTo(map).bindPopup(html,{maxWidth:320});
+  markerObjs.push(mk);
+  const li=document.createElement('li');
+  const btn=document.createElement('button');btn.type='button';btn.textContent=m.name;
+  btn.addEventListener('click',()=>{map.flyTo([m.lat,m.lng],Math.max(map.getZoom(),5));mk.openPopup();document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});});
+  li.appendChild(btn);
+  li.appendChild(document.createTextNode('（'+m.date+'）'));
+  placesEl.appendChild(li);
+});
+function posAt(track,t){
+  if(t<=track[0].t)return{lat:track[0].lat,lng:track[0].lng,label:track[0].label};
+  for(let i=1;i<track.length;i++){
+    if(t<=track[i].t){
+      const a=track[i-1],b=track[i],f=(t-a.t)/((b.t-a.t)||1);
+      return{lat:a.lat+(b.lat-a.lat)*f,lng:a.lng+(b.lng-a.lng)*f,label:(f<0.5?a.label:b.label)};
+    }
+  }
+  const last=track[track.length-1];return{lat:last.lat,lng:last.lng,label:last.label};
+}
+const seek=document.getElementById('seek'),clock=document.getElementById('clock'),statusEl=document.getElementById('status');
+const playBtn=document.getElementById('play'),speedSel=document.getElementById('speed');
+let cur=t0,playing=false,lastFrame=null;
+const TOTAL_MS=90000; // 1倍速で約90秒
+function fmt(t){
+  const d=new Date(t+9*3600*1000);
+  const p=n=>String(n).padStart(2,'0');
+  return d.getUTCFullYear()+'/'+p(d.getUTCMonth()+1)+'/'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes());
+}
+const T_HMM_LOAD=new Date('2025-04-20T17:47+09:00').getTime();  // HMM RAONに積載
+const T_DISCHARGE=new Date('2025-06-29T22:04+09:00').getTime(); // 釜山でコンテナ荷卸し
+const T_LOAD=new Date('2025-07-09T23:16+09:00').getTime();      // SEASPAN BEACONに積載
+function render(){
+  const p=posAt(route,cur);
+  const s2start=seaspan[0].t,s2end=seaspan[seaspan.length-1].t;
+  // HMM RAON: 積載前（川下り〜ロッテルダム待機）は出さず、釜山で荷卸ししたら消える
+  if(cur>=T_HMM_LOAD&&cur<T_DISCHARGE){
+    ship.setLatLng([p.lat,p.lng]);ship.setOpacity(1);
+  }else{
+    ship.setOpacity(0);
+  }
+  // コンテナ: 積載前はフィーダー船で川下り〜ロッテルダム待機、荷卸し後は釜山PNITで次の船を待つ。積載で消える
+  if(cur<T_HMM_LOAD){
+    container.setLatLng([p.lat,p.lng]);container.setOpacity(1);
+  }else if(cur>=T_DISCHARGE&&cur<T_LOAD){
+    container.setLatLng([35.077,128.825]);container.setOpacity(1);
+  }else{
+    container.setOpacity(0);
+  }
+  // SEASPAN BEACON: 寧波沖錨留から現れ、積載後はその見た目のまま横浜まで
+  if(cur>=s2start&&cur<T_LOAD){
+    const q=posAt(seaspan,Math.min(cur,s2end));
+    ship2.setLatLng([q.lat,q.lng]);ship2.setOpacity(1);
+    statusEl.textContent='コンテナ: '+p.label+'　／　SEASPAN BEACON: '+q.label;
+  }else if(cur>=T_LOAD){
+    ship2.setLatLng([p.lat,p.lng]);ship2.setOpacity(1);
+    statusEl.textContent=p.label;
+  }else{
+    ship2.setOpacity(0);
+    statusEl.textContent=p.label;
+  }
+  clock.textContent=fmt(cur);
+  seek.value=Math.round((cur-t0)/(t1-t0)*10000);
+}
+function frame(ts){
+  if(!playing)return;
+  if(lastFrame!==null){
+    cur+=(ts-lastFrame)/TOTAL_MS*(t1-t0)*parseFloat(speedSel.value);
+    if(cur>=t1){cur=t1;playing=false;playBtn.textContent='▶ 再生';}
+    render();
+  }
+  lastFrame=ts;
+  if(playing)requestAnimationFrame(frame);
+}
+playBtn.addEventListener('click',()=>{
+  if(playing){playing=false;playBtn.textContent='▶ 再生';}
+  else{
+    if(cur>=t1)cur=t0;
+    playing=true;lastFrame=null;playBtn.textContent='⏸ 一時停止';
+    requestAnimationFrame(frame);
+  }
+});
+seek.addEventListener('input',()=>{cur=t0+(t1-t0)*seek.value/10000;render();});
+render();
+</script>
+<script data-goatcounter="https://snj-u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

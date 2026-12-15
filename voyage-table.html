@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>スピットファイア輸入時の航路記録｜SNJ_U</title>
+<style>
+:root{--ink:#222;--mut:#666;--acc:#3d6b35;--line:#ddd;--bg:#fff;--soft:#f3f6f1;--link:#0b5cad;--chip:#eef4ec}
+@media (prefers-color-scheme:dark){:root{--ink:#e8e8e8;--mut:#a8a8a8;--acc:#7fb873;--line:#3a3a3a;--bg:#161616;--soft:#1e2a1c;--link:#7ab8e8;--chip:#22301f}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+main{max-width:920px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:.6rem;margin:.4rem 0 1rem}
+h2{font-size:1.3rem;margin-top:2.6rem;border-left:5px solid var(--acc);padding-left:.6rem;line-height:1.45}
+h3{font-size:1.08rem;margin-top:1.8rem}
+p{margin:.8rem 0}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:.88rem;color:var(--mut)}
+.lead{font-size:1.05rem}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:1rem 1.4rem;margin:1.4rem 0}
+.toc ol{margin:.4rem 0;padding-left:1.4rem}
+.toc a{display:inline-block;padding:.15rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9em;line-height:1.65}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--soft)}
+td.date{white-space:nowrap;font-weight:600}
+table.summary td:first-child,table.summary th:first-child{width:7em;white-space:nowrap}
+.note-box{background:var(--soft);border-left:4px solid var(--acc);padding:.75rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0;font-size:.95em}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--mut);font-size:.88em}
+.route{list-style:none;margin:1rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.route li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.18rem .7rem;font-size:.9em;line-height:1.5}
+.route li.arrow{background:none;border:none;padding:0;color:var(--mut)}
+.route li.ship{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+@media (prefers-color-scheme:dark){.route li.ship{color:#101510}}
+.anchors{list-style:none;margin:1rem 0;padding:0}
+.anchors li{display:flex;gap:.8rem;border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;margin:.6rem 0;background:var(--bg)}
+.anchors p{margin:0;font-size:.94em;line-height:1.75;overflow-wrap:anywhere}
+.anchor-no{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;margin-top:.15rem}
+@media (prefers-color-scheme:dark){.anchor-no{color:#101510}}
+.filter-box{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .2rem}
+.filter-box label{font-size:.92em;font-weight:600}
+.filter-box input{flex:1 1 220px;min-height:2.6rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:1rem;font-family:inherit}
+.filter-count{font-size:.88em;color:var(--mut)}
+.count-note{font-size:.9em;color:var(--mut)}
+@media(max-width:700px){
+ body{font-size:15px} h1{font-size:1.4rem} main{padding:1.4rem 1rem 3rem}
+ table.data-table thead{display:none}
+ table.data-table,table.data-table tbody,table.data-table tr,table.data-table td{display:block;width:100%}
+ table.data-table tr{border:1px solid var(--line);border-radius:8px;margin:.7rem 0;padding:.35rem .2rem}
+ table.data-table td{border:none;padding:.28rem .7rem}
+ table.data-table td::before{content:attr(data-label);display:block;font-size:.78em;color:var(--mut);font-weight:700;letter-spacing:.02em}
+ table.data-table td.date{font-size:1.02em}
+}
+@media print{.filter-box,.toc{display:none} main{max-width:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">SNJ_U ／ 2025年4月24日〜7月12日 ／ MarineTrafficスクリーンショットの読み取り記録</p>
+<h1>スピットファイア輸入時の航路記録</h1>
+<p class="lead">トライアンフ・スピットファイアMk3を輸入したとき、車は2隻のコンテナ船に分けて運ばれた。前半がHMM RAON、釜山で積み替えて後半がSEASPAN BEACONである。2025年4月24日から7月12日まで、MarineTrafficの画面をひたすらスクショして追いかけた記録が残っていたので、全件を読み取って表にまとめた。</p>
+<p>沖で錨留したり停滞したりしたところも漏らさず拾ってある。座標は画面表示のまま転記した。ただし、ブラウザ版地図の右下に出る座標はマウスカーソルの位置であって船位ではないので、そこは区別して書いてある（詳しくは「読み取り上の注意」）。</p>
+
+<nav class="toc"><strong>目次</strong>
+<ol>
+<li><a href="#s1">概要</a></li>
+<li><a href="#s2">積み替えの経緯</a></li>
+<li><a href="#s3">沖での錨留・停滞の一覧（7件）</a></li>
+<li><a href="#s4">表1 HMM RAON（IMO 9869215）全件</a></li>
+<li><a href="#s5">表2 SEASPAN BEACON 全件</a></li>
+<li><a href="#s6">読み取り上の注意</a></li>
+<li><a href="#s7">動画まとめ</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 概要</h2>
+<table class="summary">
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>期間</td><td>2025年4月24日〜7月12日（スクリーンショットの撮影日時による）</td></tr>
+<tr><td>1隻目</td><td>HMM RAON（IMO 9869215）。ロッテルダム・マースフラクテ → アルヘシラス → タンジェ・メド → 喜望峰回り → シンガポール → 釜山新港</td></tr>
+<tr><td>積み替え</td><td>釜山で荷卸し → トラックでPNIT（釜山新港国際ターミナル）へ → SEASPAN BEACONに積載</td></tr>
+<tr><td>2隻目</td><td>SEASPAN BEACON。寧波沖錨留 → 上海 → 青島 → 釜山PNIT（積載）→ 九州・四国南方 → 横浜（南本牧）</td></tr>
+<tr><td>素材</td><td>Googleフォトにある2025年4月〜7月のMarineTrafficスクリーンショットおよび画面録画動画の全件（アプリ版・ブラウザ版の混在）。「MarineTraffic」「HMM RAON」「SEASPAN BEACON」「TANGER MED」の4検索で見つかるもの。「TANGER MED」は3件とも他検索と重複していた</td></tr>
+</table>
+<p>航路をざっと並べると、こうなる。</p>
+<ol class="route">
+<li class="ship">HMM RAON</li><li>ロッテルダム・マースフラクテ</li><li class="arrow">→</li><li>アルヘシラス</li><li class="arrow">→</li><li>ジブラルタル東方〜アルボラン海で沖合待機</li><li class="arrow">→</li><li>タンジェ・メド</li><li class="arrow">→</li><li>喜望峰回り</li><li class="arrow">→</li><li>シンガポール（錨地停泊）</li><li class="arrow">→</li><li>釜山新港（荷卸し）</li>
+</ol>
+<ol class="route">
+<li class="ship">SEASPAN BEACON</li><li>寧波沖錨留</li><li class="arrow">→</li><li>上海</li><li class="arrow">→</li><li>青島</li><li class="arrow">→</li><li>釜山PNIT（積載）</li><li class="arrow">→</li><li>九州・四国南方</li><li class="arrow">→</li><li>横浜・南本牧</li>
+</ol>
+<p>タンジェ・メドを出てからシンガポールまで、船はスエズ運河を通らず喜望峰を回っている。西サハラ沖を南下し、ケープタウン沖で東へ向きを変え、マダガスカル南方からインド洋を横切る航跡がスクショに残っている。遠回りだが、当時の紅海情勢を思えばまあそういうことなのだろう。理由までは画面から分からないので、ここでは航跡の事実だけ書いておく。</p>
+<p>全体として、HMM RAON：ロッテルダム→アルヘシラス（沖合待機）→タンジェ・メド→喜望峰回り→シンガポール（錨地停泊）→釜山新港（済州島沖停滞の後入港、荷卸し）、SEASPAN BEACON：寧波沖錨留→上海→青島（沖合停滞）→釜山PNIT（積載）→九州・四国南方→横浜南本牧、という航路が全件から裏付けられる。</p>
+
+<h2 id="s2">2. 積み替えの経緯</h2>
+<p>2隻目の追跡は、釜山で荷卸しされている最中の2025年6月30日から始まっている。同日18:44の書類スクショに、その経緯が明記されていた。</p>
+<div class="note-box">HMM RAON 019Eで釜山（Hanjin Busan New Port）到着・荷卸し → T/S TruckでPNITへ → SEASPAN BEACON 2526Eに積載 → PNIT出港</div>
+<p>HMM RAONは6月28日に釜山新港へ入港し、6月30日時点でも停泊中だった（その後7月1日に上海へ向けて出港している。車はもう載っていない）。SEASPAN BEACONの方は、その頃まだ寧波沖で錨留していて、上海・青島を経て7月8日に釜山PNITへ着岸した。そこで車を積んで、7月10日未明に釜山を出港、7月12日朝に横浜へ到着している。</p>
+<p>つまり釜山での待ち時間は、荷卸しから積み込みまで10日ほどあったことになる。その間、車はPNITのどこかに置かれていたはずである。</p>
+
+<h2 id="s3">3. 沖での錨留・停滞の一覧（7件）</h2>
+<p>港に入らず沖で止まっていた、あるいは低速でうろうろしていた記録は全部で7件。漏れなく並べる。</p>
+<ol class="anchors">
+<li><span class="anchor-no">1</span><p>HMM RAON 4/30〜5/8 アルヘシラス出港後、ジブラルタル東方〜アルボラン海で低速ループ航跡（4/30 15:50 速度2kn、目的地タンジェ・メド、ETA 5/9）。5/8の航跡はアルホセイマ北方で南北ループ＝沖合待機／錨留状態。</p></li>
+<li><span class="anchor-no">2</span><p>HMM RAON 6/13 マラッカ海峡入口（アチェ北方）で停止：Stopped 2025-06-13 04:33 UTC N06°04&#x27;33.89 E096°39&#x27;44.63、0.8kn。Underway 06-13 11:08 UTC N06°09&#x27;39.51 E096°33&#x27;29.86。</p></li>
+<li><span class="anchor-no">3</span><p>HMM RAON 6/17 シンガポール錨地：シンガポール出港17Jun 11:21 UTC+8→SINGAPORE ANCH到着17Jun 12:09 UTC+8、Stopped 0kn（セントーサ南方〜東方錨地）。</p></li>
+<li><span class="anchor-no">4</span><p>HMM RAON 6/26〜6/28 済州島南東〜釜山沖で停滞：Stopped 06-26 03:23 UTC N32°14&#x27;15.31 E127°30&#x27;02.30（0.8kn/50°）、6/27正午1.1kn/67°、6/28 9:53釜山沖0.8kn、その後釜山新港入港。</p></li>
+<li><span class="anchor-no">5</span><p>SEASPAN BEACON 6/29〜6/30 寧波沖錨留：Stopped 06-29 07:47 UTC N29°43&#x27;19.38 E122°29&#x27;35.42、06-30 00:00 0kn/316°、06-30 12:00 0.1kn/319° N29°43&#x27;19.55 E122°29&#x27;34.96。</p></li>
+<li><span class="anchor-no">6</span><p>SEASPAN BEACON 7/4 青島沖停滞：Stopped 07-04 14:43 UTC N35°57&#x27;16.14 E120°33&#x27;33.00（0.8kn）、07-05 00:00 0.2kn/281°、Underway 07-04 20:09 UTC。</p></li>
+<li><span class="anchor-no">7</span><p>SEASPAN BEACON 7/7夜〜7/8 釜山南方で低速：7/8 7:30画面 Lat34.62901 Lon128.936（7Jul 22:25 UTC、0.5kn/56°、Heading120°）、Stopped 07-07 20:02 UTC N34°37&#x27;45.24 E128°56&#x27;36.01、Underway 07-07 23:03 UTC、その後PNIT着岸。</p></li>
+</ol>
+<p>いちばん長かったのは、アルヘシラスを出た後のジブラルタル東方〜アルボラン海での待機で、4月30日から5月8日頃まで続いている。タンジェ・メド入港の順番待ちだったのだろう。済州島沖と寧波沖、青島沖の停滞も、入港待ちの典型的な形である。</p>
+
+<div class="filter-box">
+<label for="rowFilter">表を絞り込む</label>
+<input id="rowFilter" type="search" placeholder="例: 錨留、シンガポール、N29°43">
+<span class="filter-count" id="filterCount"></span>
+</div>
+<p class="count-note">絞り込みは表1・表2の両方に効く。空欄に戻せば全件表示になる。</p>
+
+<h2 id="s4">4. 表1 HMM RAON（IMO 9869215）全件</h2>
+<p class="count-note">全94行（同内容の連続スクショは1行にまとめて「重複」と明記）。日時はGoogleフォト表示の撮影日時。</p>
+<div class="table-wrap"><table class="data-table" id="table1">
+<thead><tr><th>撮影日時</th><th>位置・座標</th><th>状態・速度／針路</th><th>出発 → 目的地・ETA</th></tr></thead><tbody>
+<tr><td class="date" data-label="撮影日時">4/24 18:26</td><td data-label="位置・座標">ビスケー湾（ブラウザ版）</td><td data-label="状態・速度／針路">航行中、位置報告2.5時間前</td><td data-label="出発 → 目的地・ETA">ロッテルダム・マースフラクテ発4/23 07:41 UTC+2→アルヘシラス ETA4/27 06:00</td></tr>
+<tr><td class="date" data-label="撮影日時">4/24 18:38</td><td data-label="位置・座標">船体写真（©Carsten Feldhusen）</td><td data-label="状態・速度／針路">位置情報なし</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">4/25 19:17</td><td data-label="位置・座標">ポルト沖大西洋、南下中</td><td data-label="状態・速度／針路">航行中、船名表示なし</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">4/29 12:11〜12:13（8枚連続）</td><td data-label="位置・座標">アルヘシラス港に停泊。カーソル座標 N36°08&#x27;09.36 W005°24&#x27;42.26（36.1359,-005.4117）、広域図ではN35°44&#x27;19.18 W005°02&#x27;27.16</td><td data-label="状態・速度／針路">Moored 0kn/0°、喫水15.7m</td><td data-label="出発 → 目的地・ETA">マースフラクテ発4/22 07:41→アルヘシラス着4/27 23:09</td></tr>
+<tr><td class="date" data-label="撮影日時">4/29 12:22</td><td data-label="位置・座標">アルヘシラス停泊（アプリ版）</td><td data-label="状態・速度／針路">Moored 0kn、受信3分前</td><td data-label="出発 → 目的地・ETA">同上</td></tr>
+<tr><td class="date" data-label="撮影日時">4/30 15:45</td><td data-label="位置・座標">ジブラルタル海峡東方、セウタ東。カーソル N35°57&#x27;44.80 W004°48&#x27;25.52</td><td data-label="状態・速度／針路">東進後ループ航跡</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">4/30 15:50</td><td data-label="位置・座標">ジブラルタル東方沖</td><td data-label="状態・速度／針路">Underway 2kn（沖合待機）</td><td data-label="出発 → 目的地・ETA">アルヘシラス発4/30 01:48 UTC+2→タンジェ・メド ETA5/9 08:00 UTC+2</td></tr>
+<tr><td class="date" data-label="撮影日時">4/30 15:51</td><td data-label="位置・座標">TANGER MED港ページ（MAPTM）</td><td data-label="状態・速度／針路">船名なし</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">4/30 19:37</td><td data-label="位置・座標">セウタ東方、再生4/30 06:15 UTC、カーソル N35°39&#x27;10.12 W004°30&#x27;09付近</td><td data-label="状態・速度／針路">ループ航跡、西向き</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/1 5:40</td><td data-label="位置・座標">ジブラルタル〜タンジェ広域</td><td data-label="状態・速度／針路">船特定不可、座標判読不能</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/1 5:41</td><td data-label="位置・座標">ジブラルタル東方ループ後西進、再生4/30 16:41 UTC、カーソル N36°00&#x27;06.36 W004°43&#x27;58.72</td><td data-label="状態・速度／針路">沖合待機の航跡</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/1 5:42</td><td data-label="位置・座標">ジブラルタル東方直線航跡</td><td data-label="状態・速度／針路">座標判読不能</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/8 7:35</td><td data-label="位置・座標">地図黒画面、再生5/7 22:33 UTC</td><td data-label="状態・速度／針路">判読不能</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/8 7:36/7:40/7:43/7:44/18:15</td><td data-label="位置・座標">アルボラン海、アルホセイマ北方で南北ループ航跡、再生5/7 22:33 UTC</td><td data-label="状態・速度／針路">沖合錨留／待機（重複5枚）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/9 20:46</td><td data-label="位置・座標">タンジェ・メド到着、アルボランから西進航跡、再生5/8 11:44 UTC</td><td data-label="状態・速度／針路">入港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/11 21:39</td><td data-label="位置・座標">タンジェ・メド出港直後</td><td data-label="状態・速度／針路">Underway 16.7kn、受信7分前</td><td data-label="出発 → 目的地・ETA">タンジェ・メドII発5/11 11:56 UTC+2→シンガポール ETA6/9 07:00 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">5/11 21:42/21:46</td><td data-label="位置・座標">タンジェ西進、大西洋へ南下開始</td><td data-label="状態・速度／針路">航行中（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/13 13:39</td><td data-label="位置・座標">西サハラ沖南下、再生5/13 02:50 UTC、カーソル(30.0215,-012.7349)</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">喜望峰回りを確認</td></tr>
+<tr><td class="date" data-label="撮影日時">5/20 17:13</td><td data-label="位置・座標">ギニア湾、南大西洋</td><td data-label="状態・速度／針路">南下中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/23 17:22</td><td data-label="位置・座標">ナミビア沖</td><td data-label="状態・速度／針路">南下中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/24 9:54/18:33/19:09</td><td data-label="位置・座標">ケープタウン沖。カーソル S33°35&#x27;09.68 E015°28&#x27;47.03</td><td data-label="状態・速度／針路">東進開始（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/25 11:42</td><td data-label="位置・座標">南アフリカ南海岸（アガラス岬東）</td><td data-label="状態・速度／針路">東進中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/26 8:42</td><td data-label="位置・座標">クベラ（ポートエリザベス）沖</td><td data-label="状態・速度／針路">東進中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/27 8:27</td><td data-label="位置・座標">ダーバン南方沖</td><td data-label="状態・速度／針路">北東進中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/29 12:42</td><td data-label="位置・座標">モザンビーク海峡〜マダガスカル</td><td data-label="状態・速度／針路">9.6kn、33分前</td><td data-label="出発 → 目的地・ETA">Dest SG PWBGA</td></tr>
+<tr><td class="date" data-label="撮影日時">5/29 12:46</td><td data-label="位置・座標">Vessel Events座標：5/28 20:42 UTC S29°18&#x27;01.75 E043°12&#x27;08.44／5/28 09:05 S30°02&#x27;00.51 E041°18&#x27;19.80／5/27 20:45 S30°46&#x27;00.52 E039°10&#x27;49.64／5/27 10:06 S31°23&#x27;25.74 E037°21&#x27;19.05／5/26 22:10 S32°20&#x27;04.45 E034°18&#x27;42.47／5/26 09:26 S33°29&#x27;36.91 E030°16&#x27;01.68</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/29 19:42</td><td data-label="位置・座標">マダガスカル南方</td><td data-label="状態・速度／針路">10.1kn、47分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/30 9:38</td><td data-label="位置・座標">マダガスカル南東</td><td data-label="状態・速度／針路">10.3kn、33分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">5/30 9:39/9:40</td><td data-label="位置・座標">同上（重複）</td><td data-label="状態・速度／針路">Underway 10.3kn、受信33分前・衛星</td><td data-label="出発 → 目的地・ETA">タンジェ・メドII発5/11 11:56 UTC+2→シンガポール ETA6/15 10:00 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">5/31 12:10（2枚）</td><td data-label="位置・座標">レユニオン／モーリシャス南西</td><td data-label="状態・速度／針路">9.8kn、12分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/1 10:24</td><td data-label="位置・座標">レユニオン南西</td><td data-label="状態・速度／針路">16.5kn、ただし位置は5日5時間前（古い衛星情報）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/2 12:05（2枚）</td><td data-label="位置・座標">モーリシャス〜ロドリゲス（ポートマチュリン）</td><td data-label="状態・速度／針路">11.3kn、55分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/3 5:03/5:04</td><td data-label="位置・座標">ポートマチュリン北方</td><td data-label="状態・速度／針路">9.6kn、15分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/3 8:12</td><td data-label="位置・座標">Events：6/2 19:47 S19°29&#x27;55.38 E063°09&#x27;16.74／6/2 07:28 S20°37&#x27;16.80 E061°15&#x27;01.75／6/1 19:43 S21°44&#x27;15.58 E059°13&#x27;49.15／6/1 06:50 S22°58&#x27;36.00 E056°58&#x27;54.32／5/31 19:57 S24°00&#x27;46.45 E055°00&#x27;51.51／5/31 07:43 S25°02&#x27;14.44 E052°56&#x27;34.04／5/30 20:30 S25°56&#x27;46.37 E051°04&#x27;59.06／5/30 08:54 S26°45&#x27;53.05 E049°16&#x27;08.85</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/3 11:19</td><td data-label="位置・座標">ポートマチュリン北東</td><td data-label="状態・速度／針路">9.6kn、33分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/4 13:04（3枚）</td><td data-label="位置・座標">チャゴス諸島（BIOT）南西</td><td data-label="状態・速度／針路">8.6kn、1時間5分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/5 4:52</td><td data-label="位置・座標">Events：6/4 18:59 S15°37&#x27;59.42 E069°31&#x27;30.28／6/4 04:24 S16°49&#x27;47.97 E067°37&#x27;42.00／6/3 18:50 S17°35&#x27;25.20 E066°21&#x27;46.79／6/3 06:40 S18°35&#x27;43.44 E064°40&#x27;53.52</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/5 8:28/8:29</td><td data-label="位置・座標">BIOT南方</td><td data-label="状態・速度／針路">9.3kn、23分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/5 12:21（3枚）</td><td data-label="位置・座標">BIOT南方</td><td data-label="状態・速度／針路">9.1kn、1時間19分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/6 10:16（2枚）</td><td data-label="位置・座標">BIOT東方</td><td data-label="状態・速度／針路">9.6kn、16分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/6 12:13</td><td data-label="位置・座標">航海情報</td><td data-label="状態・速度／針路">平均9kn、最高18.2kn、喫水14m、航程5994NM</td><td data-label="出発 → 目的地・ETA">シンガポール ETA6/15 10:00 UTC+8、計算ETA6/8 19:03 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">6/6 17:42（3枚）/18:22/18:23</td><td data-label="位置・座標">BIOT東方</td><td data-label="状態・速度／針路">9.6kn→10kn（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/7 5:05</td><td data-label="位置・座標">Events：6/6 17:32 S11°24&#x27;41.33 E075°58&#x27;17.00／6/5 17:20 S13°40&#x27;19.11 E072°34&#x27;29.05／6/5 06:15 S14°39&#x27;40.02 E071°02&#x27;27.16</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/8 13:31</td><td data-label="位置・座標">スリランカ南方</td><td data-label="状態・速度／針路">11kn、30分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/8 13:32</td><td data-label="位置・座標">Events：6/7 17:52 S08°35&#x27;20.09 E079°31&#x27;34.70</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/9 9:02/9:03</td><td data-label="位置・座標">スリランカ南東</td><td data-label="状態・速度／針路">11.1kn、3時間11分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/9 9:03</td><td data-label="位置・座標">Events：6/8 17:19 S05°24&#x27;24.57 E082°49&#x27;26.36／6/8 06:48 S06°53&#x27;02.73 E081°17&#x27;51.93</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/9 13:15</td><td data-label="位置・座標">スリランカ南東</td><td data-label="状態・速度／針路">10.1kn、5分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/9 15:51</td><td data-label="位置・座標">Events：6/9 06:09 S03°44&#x27;07.80 E084°32&#x27;35.70／6/9 00:53 地上局圏内 S04°23&#x27;27.20 E083°52&#x27;03.24</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/10 7:15</td><td data-label="位置・座標">スマトラ西方インド洋</td><td data-label="状態・速度／針路">10.3kn、12時間52分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/10 12:51/12:52</td><td data-label="位置・座標">同上</td><td data-label="状態・速度／針路">12kn、7時間前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/12 7:36/7:38</td><td data-label="位置・座標">アチェ西方</td><td data-label="状態・速度／針路">11.6kn、約1時間40分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/12 7:41</td><td data-label="位置・座標">Events（6/10〜6/11の座標列、インド洋→アチェ沖）</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/12 16:02（2枚）</td><td data-label="位置・座標">アチェ北西</td><td data-label="状態・速度／針路">9.8kn、3分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/12 19:01/19:02</td><td data-label="位置・座標">アチェ北西、マラッカ海峡入口へ北東進</td><td data-label="状態・速度／針路">10.5kn、19分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/13 8:00/8:01</td><td data-label="位置・座標">マラッカ海峡入口、アチェ北岸沖</td><td data-label="状態・速度／針路">10.3kn、5分前（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/13 13:52</td><td data-label="位置・座標">アチェ北方沖</td><td data-label="状態・速度／針路">0.8kn、18分前＝沖合停止／錨留</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/14 5:49</td><td data-label="位置・座標">マラッカ海峡</td><td data-label="状態・速度／針路">11.5kn、15分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/14 5:49</td><td data-label="位置・座標">Events：Stopped 6/13 04:33 UTC N06°04&#x27;33.89 E096°39&#x27;44.63／Underway 6/13 11:08 UTC N06°09&#x27;39.51 E096°33&#x27;29.86</td><td data-label="状態・速度／針路">錨留→再出航</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/16 5:12</td><td data-label="位置・座標">シンガポール停泊</td><td data-label="状態・速度／針路">0kn、4分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/16 5:13</td><td data-label="位置・座標">Events：シンガポール到着6/15、座標列あり</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/16 8:29</td><td data-label="位置・座標">パシール・パンジャン停泊（ブラウザ版）、カーソル E103°45&#x27;16.31（01.2776,103.7545）</td><td data-label="状態・速度／針路">Moored 0kn/0°</td><td data-label="出発 → 目的地・ETA">タンジェ・メドII発5/11 11:56→シンガポール着6/15 16:35</td></tr>
+<tr><td class="date" data-label="撮影日時">6/16 8:29/8:30</td><td data-label="位置・座標">同上アプリ版（重複）</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">同上</td></tr>
+<tr><td class="date" data-label="撮影日時">6/17 18:52</td><td data-label="位置・座標">シンガポール錨地</td><td data-label="状態・速度／針路">Stopped 0kn</td><td data-label="出発 → 目的地・ETA">シンガポール発6/17 11:21 UTC+8→SINGAPORE ANCH着6/17 12:09 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">6/17 18:54/18:58</td><td data-label="位置・座標">セントーサ南方〜東方錨地、航跡あり</td><td data-label="状態・速度／針路">0kn（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/17 19:04</td><td data-label="位置・座標">寄港記録：シンガポール着6/15 08:35 UTC、発6/17 03:21 UTC、Singapore Anch着6/17 04:09 UTC（Anchorage）</td><td data-label="状態・速度／針路">錨留</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/17 22:11</td><td data-label="位置・座標">動画：シンガポール→錨地の航跡再生（6/16 13:08〜6/17 13:08）</td><td data-label="状態・速度／針路">0kn表示</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/18 16:15（2枚）</td><td data-label="位置・座標">シンガポール北東、南シナ海へ</td><td data-label="状態・速度／針路">9.8kn、6/18 07:11 UTC（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/18 18:21</td><td data-label="位置・座標">動画：同航跡</td><td data-label="状態・速度／針路">10.3kn、6/18 09:11 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/18 18:34</td><td data-label="位置・座標">南シナ海北東進</td><td data-label="状態・速度／針路">11kn、6/18 09:30 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/18 19:18</td><td data-label="位置・座標">航海情報</td><td data-label="状態・速度／針路">Underway 11.3kn</td><td data-label="出発 → 目的地・ETA">シンガポール発6/17 11:21 UTC+8→釜山 ETA6/28 08:00 UTC+9</td></tr>
+<tr><td class="date" data-label="撮影日時">6/21 9:50</td><td data-label="位置・座標">ベトナム東方南シナ海</td><td data-label="状態・速度／針路">11.3kn、2分前、北東進</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/21 9:51</td><td data-label="位置・座標">Events（6/18〜6/20座標列）</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/23 11:19</td><td data-label="位置・座標">台湾南西</td><td data-label="状態・速度／針路">11.1kn、4時間36分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/23 11:20</td><td data-label="位置・座標">Events座標列</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/23 15:46/15:49</td><td data-label="位置・座標">台湾南方</td><td data-label="状態・速度／針路">11kn、Dest KR PUS（重複）</td><td data-label="出発 → 目的地・ETA">釜山向け</td></tr>
+<tr><td class="date" data-label="撮影日時">6/24 7:35</td><td data-label="位置・座標">台湾東方〜与那国西方</td><td data-label="状態・速度／針路">13.3kn、2分前、北上</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/24 7:38/12:28</td><td data-label="位置・座標">動画：台湾東方航跡（重複）</td><td data-label="状態・速度／針路">11kn、6/23 06:41 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/26 5:42（2枚）</td><td data-label="位置・座標">東シナ海、九州西方〜済州島南方</td><td data-label="状態・速度／針路">11.5kn→11.3kn（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/26 12:51</td><td data-label="位置・座標">動画：済州島南方航跡</td><td data-label="状態・速度／針路">10.3kn、6/25 12:27 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/26 13:09</td><td data-label="位置・座標">済州島南東</td><td data-label="状態・速度／針路">1.1kn、6/26 03:39 UTC＝停滞開始</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/27 11:34</td><td data-label="位置・座標">Events：Stopped 6/26 03:23 UTC N32°14&#x27;15.31 E127°30&#x27;02.30 0.8kn/50°、正午1.1kn/67°、深夜1kn/42°</td><td data-label="状態・速度／針路">沖合停滞／錨留</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/28 9:51</td><td data-label="位置・座標">動画：済州島東方航跡</td><td data-label="状態・速度／針路">0.4kn、6/27 00:51 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/28 9:53</td><td data-label="位置・座標">巨済島〜釜山南方沖</td><td data-label="状態・速度／針路">0.8kn、2分前</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/28 14:39〜14:42（7枚）</td><td data-label="位置・座標">釜山新港停泊</td><td data-label="状態・速度／針路">0kn（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/28 14:44</td><td data-label="位置・座標">航海情報</td><td data-label="状態・速度／針路">Moored 0kn</td><td data-label="出発 → 目的地・ETA">釜山新港着6/28 12:24→釜山 ETA6/28 12:50</td></tr>
+<tr><td class="date" data-label="撮影日時">6/28 14:48（2枚）</td><td data-label="位置・座標">Events：釜山新港到着04:24 UTC、正午座標等</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/29 6:48/11:36</td><td data-label="位置・座標">釜山新港停泊（重複）</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">シンガポール→釜山新港着6/28 13:24</td></tr>
+<tr><td class="date" data-label="撮影日時">6/29 11:37</td><td data-label="位置・座標">Events：6/27停滞時の座標列</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/29 18:21</td><td data-label="位置・座標">Events：釜山接近</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/29 18:22</td><td data-label="位置・座標">Events：釜山停泊座標 35.07727,128.7942</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">6/30 7:51/7:52/14:42（2枚）</td><td data-label="位置・座標">釜山新港停泊、Dest CN YSA（上海洋山）</td><td data-label="状態・速度／針路">0kn（重複）</td><td data-label="出発 → 目的地・ETA">釜山新港着6/28 12:24→上海 ETA7/2 04:00 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">7/1 7:30</td><td data-label="位置・座標">釜山出港、南下航跡</td><td data-label="状態・速度／針路">17.1kn、6/30 22:29 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/1 7:31</td><td data-label="位置・座標">航海情報</td><td data-label="状態・速度／針路">Underway 17kn</td><td data-label="出発 → 目的地・ETA">釜山新港発7/1 06:22→上海 ETA7/2 04:00</td></tr>
+</tbody></table></div>
+
+<h2 id="s5">5. 表2 SEASPAN BEACON 全件</h2>
+<p class="count-note">全56行（同内容の連続スクショは1行にまとめて「重複」と明記）。追跡開始は釜山荷卸し中の2025年6月30日。</p>
+<div class="table-wrap"><table class="data-table" id="table2">
+<thead><tr><th>撮影日時</th><th>位置・座標</th><th>状態・速度／針路</th><th>出発 → 目的地・ETA</th></tr></thead><tbody>
+<tr><td class="date" data-label="撮影日時">6/30 18:44</td><td data-label="位置・座標">積み替え書類：HMM RAON 019E釜山荷卸し→トラックでPNIT→SEASPAN BEACON 2526E積載</td><td data-label="状態・速度／針路">追跡開始</td><td data-label="出発 → 目的地・ETA">釜山PNIT→横浜</td></tr>
+<tr><td class="date" data-label="撮影日時">7/1 7:32/7:33</td><td data-label="位置・座標">Events：寧波沖錨留 Stopped 6/29 07:47 UTC N29°43&#x27;19.38 E122°29&#x27;35.42、6/30 00:00 0kn/316°、6/30 12:00 0.1kn/319° N29°43&#x27;19.55 E122°29&#x27;34.96（重複）</td><td data-label="状態・速度／針路">錨留</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/2 6:55</td><td data-label="位置・座標">動画：寧波沖錨留航跡、三星山付近</td><td data-label="状態・速度／針路">0kn、6/30 21:55 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/2 7:00</td><td data-label="位置・座標">Events：上海到着7/1 17:39 UTC</td><td data-label="状態・速度／針路">入港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/2 7:03</td><td data-label="位置・座標">Events：寧波沖錨留（重複）</td><td data-label="状態・速度／針路">錨留</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/2 7:04</td><td data-label="位置・座標">上海在港</td><td data-label="状態・速度／針路">In port</td><td data-label="出発 → 目的地・ETA">寧波→上海着7/2 01:39 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">7/3 7:12</td><td data-label="位置・座標">Events：上海出港7/2 17:22 UTC、正午・深夜座標</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/3 7:13（3枚）</td><td data-label="位置・座標">上海出港後</td><td data-label="状態・速度／針路">11.8kn（重複）</td><td data-label="出発 → 目的地・ETA">上海発7/3 01:22 UTC+8→上海 ETA7/4 22:00 UTC+8（表示上）</td></tr>
+<tr><td class="date" data-label="撮影日時">7/3 7:14</td><td data-label="位置・座標">Events（重複）</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/4 11:27</td><td data-label="位置・座標">Events：黄海座標列</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/4 11:28/13:50</td><td data-label="位置・座標">黄海北上</td><td data-label="状態・速度／針路">11.8kn（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 6:18</td><td data-label="位置・座標">上海→青島</td><td data-label="状態・速度／針路">7.5kn</td><td data-label="出発 → 目的地・ETA">青島 ETA7/5 06:00 UTC+8</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 6:19</td><td data-label="位置・座標">Events：青島沖 Stopped 7/4 14:43 UTC N35°57&#x27;16.14 E120°33&#x27;33.00 0.8kn、7/5 00:00 0.2kn/281°、Underway 7/4 20:09 UTC</td><td data-label="状態・速度／針路">沖合停滞→再出航</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 6:20（3枚）</td><td data-label="位置・座標">Events重複（Stopped 7/4 07:16 UTC等）</td><td data-label="状態・速度／針路">停滞</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 6:22</td><td data-label="位置・座標">Events重複</td><td data-label="状態・速度／針路">停滞</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 6:23</td><td data-label="位置・座標">動画：青島南方航跡</td><td data-label="状態・速度／針路">12.3kn、7/4 00:55 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/5 9:58</td><td data-label="位置・座標">Events：青島到着7/4 22:00 UTC</td><td data-label="状態・速度／針路">入港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/6 5:38</td><td data-label="位置・座標">青島港Qianwan（ブラウザ版）、カーソル N36°00&#x27;10.57 E120°13&#x27;18.01（36.0029,120.2217）</td><td data-label="状態・速度／針路">停泊</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/7 8:52</td><td data-label="位置・座標">Position：Lat34.52443 Lon124.5181、黄海、受信7/6 23:49 UTC</td><td data-label="状態・速度／針路">Underway 11.6kn/115°、Heading114°</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/7 9:09</td><td data-label="位置・座標">青島から黄海南東進、再生7/7 00:05 UTC（ブラウザ版）</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">済州島方面</td></tr>
+<tr><td class="date" data-label="撮影日時">7/7 17:17</td><td data-label="位置・座標">済州島北方、東進</td><td data-label="状態・速度／針路">12.3kn、2分前、Dest KR PUS</td><td data-label="出発 → 目的地・ETA">釜山向け</td></tr>
+<tr><td class="date" data-label="撮影日時">7/7 17:19</td><td data-label="位置・座標">Position：Lat34.03463 Lon126.3929、7/7 08:17 UTC</td><td data-label="状態・速度／針路">Underway 12.1kn/89°、Heading89°</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 7:30</td><td data-label="位置・座標">Position：Lat34.62901 Lon128.936、7/7 22:25 UTC、釜山南方</td><td data-label="状態・速度／針路">0.5kn/56°、Heading120°＝低速停滞</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 11:23</td><td data-label="位置・座標">釜山新港接近</td><td data-label="状態・速度／針路">9.6kn</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 11:48</td><td data-label="位置・座標">Position：Lat35.07411 Lon128.8146</td><td data-label="状態・速度／針路">3.7kn/76°、Heading80°</td><td data-label="出発 → 目的地・ETA">PNIT接近</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 11:51</td><td data-label="位置・座標">PNIT接近</td><td data-label="状態・速度／針路">3kn</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 11:59〜12:29（11枚）</td><td data-label="位置・座標">PNIT着岸操船（タグ601.baek Ryong Ho等）</td><td data-label="状態・速度／針路">微速（重複）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 12:31</td><td data-label="位置・座標">Position：Lat35.07729 Lon128.825</td><td data-label="状態・速度／針路">Moored 0kn/23°、Heading91°</td><td data-label="出発 → 目的地・ETA">PNIT停泊</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 12:35</td><td data-label="位置・座標">Events：釜山到着02:28 UTC、Stopped 7/7 20:02 UTC N34°37&#x27;45.24 E128°56&#x27;36.01、Underway 7/7 23:03 UTC</td><td data-label="状態・速度／針路">沖合停滞→入港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/8 12:36〜12:44（6枚）</td><td data-label="位置・座標">Events／航海情報／動画の重複</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">青島→釜山</td></tr>
+<tr><td class="date" data-label="撮影日時">7/9 9:33</td><td data-label="位置・座標">Position：Lat35.07727 Lon128.8249</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">PNIT停泊</td></tr>
+<tr><td class="date" data-label="撮影日時">7/9 9:40</td><td data-label="位置・座標">動画：釜山接近航跡</td><td data-label="状態・速度／針路">9.6kn</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 6:30</td><td data-label="位置・座標">Position：Lat34.38865 Lon128.8266</td><td data-label="状態・速度／針路">18.1kn/209°、Heading211°、釜山出港南下</td><td data-label="出発 → 目的地・ETA">横浜向け</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 7:23</td><td data-label="位置・座標">釜山新港付近、再生7/8 22:23 UTC（ブラウザ版）</td><td data-label="状態・速度／針路">航跡表示</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 7:25</td><td data-label="位置・座標">動画35秒：釜山新港、再生7/9 16:12 UTC（ポスター画面で確認、再生は確認できず）</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 8:01</td><td data-label="位置・座標">Events：釜山出港7/9 18:47 UTC</td><td data-label="状態・速度／針路">出港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 8:02</td><td data-label="位置・座標">Position：Lat34.034 Lon128.67付近</td><td data-label="状態・速度／針路">17.8kn、南下</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:00</td><td data-label="位置・座標">九州南方、東進</td><td data-label="状態・速度／針路">18.6kn、Dest JP YOK SHN</td><td data-label="出発 → 目的地・ETA">横浜向け</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:01</td><td data-label="位置・座標">Position：Lat30.90709 Lon130.6286</td><td data-label="状態・速度／針路">18.2kn/92°</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:03</td><td data-label="位置・座標">動画：釜山南方航跡</td><td data-label="状態・速度／針路">0kn、7/9 13:20 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:05〜22:08（4枚）</td><td data-label="位置・座標">Events重複：釜山出港7/9 18:47 UTC等</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:08</td><td data-label="位置・座標">Position：Lat30.90555 Lon130.6697</td><td data-label="状態・速度／針路">19kn/93°</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/10 22:08/22:09</td><td data-label="位置・座標">航海情報（重複）</td><td data-label="状態・速度／針路">Underway</td><td data-label="出発 → 目的地・ETA">釜山発7/10 03:47 UTC+9→横浜 ETA7/12 06:00 UTC+9</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 8:04</td><td data-label="位置・座標">Position：Lat31.89348 Lon133.0426</td><td data-label="状態・速度／針路">17.7kn/63°</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 8:05</td><td data-label="位置・座標">動画：同航跡（重複）</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 13:27</td><td data-label="位置・座標">四国南方、東進</td><td data-label="状態・速度／針路">17.5kn</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 13:28</td><td data-label="位置・座標">Position：Lat32.92475 Lon135.3844</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 13:30〜13:32（4枚）</td><td data-label="位置・座標">Events：正午座標等（重複）</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/11 20:23</td><td data-label="位置・座標">紀伊水道南方</td><td data-label="状態・速度／針路">18.3kn（古い位置情報）</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 6:27</td><td data-label="位置・座標">Position：Lat35.33868 Lon139.7138、東京湾接近</td><td data-label="状態・速度／針路">9.1kn/337°</td><td data-label="出発 → 目的地・ETA">横浜接近</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 6:28</td><td data-label="位置・座標">Events：大隅海峡通過等</td><td data-label="状態・速度／針路">航行中</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 6:29</td><td data-label="位置・座標">動画：航跡（重複）</td><td data-label="状態・速度／針路">―</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 6:30</td><td data-label="位置・座標">動画：伊豆沖航跡</td><td data-label="状態・速度／針路">17.2kn、7/11 16:03 UTC</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 7:23</td><td data-label="位置・座標">Events：横浜到着7/11 22:20 UTC</td><td data-label="状態・速度／針路">入港</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 7:24〜10:42（5枚）</td><td data-label="位置・座標">横浜（南本牧）停泊、Dest JP YOK、0kn（重複）</td><td data-label="状態・速度／針路">Moored</td><td data-label="出発 → 目的地・ETA">釜山新港→横浜、航程801.8NM</td></tr>
+<tr><td class="date" data-label="撮影日時">7/12 21:39</td><td data-label="位置・座標">Position：Lat34.92147 Lon139.6817</td><td data-label="状態・速度／針路">9.5kn/169°、横浜出港南下</td><td data-label="出発 → 目的地・ETA">―</td></tr>
+</tbody></table></div>
+
+<h2 id="s6">6. 読み取り上の注意</h2>
+<ul>
+<li>日時はGoogleフォト表示の撮影日時である。画面内の位置情報時刻（UTC等）は、別途その旨を明記してある。撮影日時と位置情報時刻はずれることがある（衛星受信の古い位置情報など）。</li>
+<li>ブラウザ版地図の右下座標はマウスカーソルの位置であり、船位ではない。表では「カーソル座標」と明記した。船位座標はVessel Events／Position画面の値を転記している。</li>
+<li>同内容の連続スクショは1行にまとめ、「重複」と明記した。枚数が分かるものは枚数も書いてある。</li>
+<li>読めなかったものは「判読不能」と書いた。推測で補っていない。地図が黒画面のもの（5月8日7:35）や、船が特定できない広域図（5月1日5:40）などが該当する。</li>
+<li>船名表示のないスクショ（4月25日19:17のポルト沖など）は、航跡の連続性からHMM RAONと判断して表に入れてあるが、画面自体に船名はない。</li>
+<li>ETAや目的地表示は、その時点の画面表示である。途中で変わる（タンジェ・メド発のシンガポールETAが6月9日から6月15日に延びている等）。</li>
+</ul>
+
+<h2 id="s7">7. 動画まとめ</h2>
+<p>6/17 22:11、6/18 18:21、6/24 7:38・12:28、6/26 12:51、6/28 9:51、7/2 6:55、7/5 6:23、7/8 12:44、7/9 9:40、7/10 7:25・22:03、7/11 8:05、7/12 6:29・6:30。いずれもMarineTraffic航跡再生の画面録画で、ポスター画面の船名・時刻・速度を上表に記録（動画再生自体はビューアで確認できず）。</p>
+<p>動画はいずれもMarineTrafficの航跡再生を画面録画したもので、表にはポスター画面（再生前の静止画）に写っている船名・時刻・速度を記録した。動画そのものの再生は読み取り時に確認できていない。</p>
+
+<footer>出典は、SNJ_UのGoogleフォトにあるMarineTrafficスクリーンショットおよび画面録画動画（2025年4月〜7月）である。画面から確認できない事項は推測で補っていない。</footer>
+</main>
+<script>
+(function(){
+  var input=document.getElementById('rowFilter');
+  var count=document.getElementById('filterCount');
+  var rows=[].slice.call(document.querySelectorAll('#table1 tbody tr, #table2 tbody tr'));
+  function apply(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    rows.forEach(function(r){
+      var hit=!q||r.textContent.toLowerCase().indexOf(q)!==-1;
+      r.style.display=hit?'':'none';
+      if(hit)shown++;
+    });
+    count.textContent=q?shown+' / '+rows.length+' 行':'';
+  }
+  input.addEventListener('input',apply);
+})();
+</script>
+<script data-goatcounter="https://snj-u.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
